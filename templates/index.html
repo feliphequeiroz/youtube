@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Downloader - Feliphe Queiroz</title>
+    
+    <link rel="icon" href="https://feliphequeiroz.com/wp-content/uploads/2025/08/cropped-Eu-Feliphe-IMG_2612-scaled-e1754868186792-32x32.jpg" sizes="32x32" />
+    <link rel="icon" href="https://feliphequeiroz.com/wp-content/uploads/2025/08/cropped-Eu-Feliphe-IMG_2612-scaled-e1754868186792-192x192.jpg" sizes="192x192" />
+    <link rel="apple-touch-icon" href="https://feliphequeiroz.com/wp-content/uploads/2025/08/cropped-Eu-Feliphe-IMG_2612-scaled-e1754868186792-180x180.jpg" />
+    <meta name="msapplication-TileImage" content="https://feliphequeiroz.com/wp-content/uploads/2025/08/cropped-Eu-Feliphe-IMG_2612-scaled-e1754868186792-270x270.jpg" />
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header__icon">
+                <i data-lucide="youtube"></i>
+            </div>
+            <h1 class="header__title">YouTube Downloader</h1>
+            <p class="header__subtitle">Cole a URL do vídeo para começar</p>
+        </header>
+
+        <main class="main">
+            <div class="input-group">
+                <div class="input-wrapper">
+                    <i data-lucide="link" class="input-icon"></i>
+                    <input 
+                        type="text" 
+                        id="urlInput" 
+                        class="input-field" 
+                        placeholder="https://www.youtube.com/watch?v=..."
+                        aria-label="URL do vídeo do YouTube"
+                    >
+                </div>
+                <button id="searchBtn" class="btn btn--primary">
+                    <i data-lucide="search"></i>
+                    <span>Buscar</span>
+                </button>
+            </div>
+
+            <div id="loadingState" class="loading" style="display: none;">
+                <div class="loading__spinner">
+                    <i data-lucide="loader-2"></i>
+                </div>
+                <p class="loading__text">Carregando informações...</p>
+            </div>
+
+            <div id="errorState" class="error" style="display: none;">
+                <i data-lucide="alert-circle" class="error__icon"></i>
+                <p class="error__message"></p>
+            </div>
+
+            <div id="videoPreview" class="preview" style="display: none;">
+                <div class="preview__thumbnail">
+                    <img id="thumbnailImg" src="" alt="Thumbnail do vídeo">
+                    <button class="preview__download-thumb" id="downloadThumbBtn" aria-label="Baixar capa do vídeo">
+                        <i data-lucide="download"></i>
+                        <span>Baixar Capa</span>
+                    </button>
+                    <div class="preview__duration" id="durationBadge">
+                        <i data-lucide="clock"></i>
+                        <span id="durationText"></span>
+                    </div>
+                </div>
+                <div class="preview__info">
+                    <h2 class="preview__title" id="videoTitle"></h2>
+                    <p class="preview__uploader">
+                        <i data-lucide="user"></i>
+                        <span id="videoUploader"></span>
+                    </p>
+                </div>
+            </div>
+
+            <div id="formatSelection" class="format-selection" style="display: none;">
+                <div class="format-section">
+                    <h3 class="format-section__title">
+                        <i data-lucide="video"></i>
+                        Vídeo (MP4)
+                    </h3>
+                    <div class="format-section__options" id="videoFormats"></div>
+                </div>
+
+                <div class="format-divider">
+                    <span>ou</span>
+                </div>
+
+                <div class="format-section">
+                    <h3 class="format-section__title">
+                        <i data-lucide="music"></i>
+                        Áudio (MP3)
+                    </h3>
+                    <div class="format-section__options">
+                        <button class="format-btn format-btn--audio" data-format="audio">
+                            <i data-lucide="headphones"></i>
+                            <div class="format-btn__content">
+                                <span class="format-btn__label">MP3 192kbps</span>
+                                <span class="format-btn__desc">Apenas áudio</span>
+                            </div>
+                            <i data-lucide="download" class="format-btn__icon-action"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="downloadProgress" class="download-progress" style="display: none;">
+                <div class="download-progress__spinner">
+                    <i data-lucide="loader-2"></i>
+                </div>
+                <p class="download-progress__text">Preparando download...</p>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Desenvolvido por <a href="https://feliphequeiroz.com" target="_blank" rel="noopener">Feliphe Queiroz</a></p>
+            <div class="footer__tech">
+                <span>Python</span>
+                <span>•</span>
+                <span>Flask</span>
+                <span>•</span>
+                <span>yt-dlp</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
